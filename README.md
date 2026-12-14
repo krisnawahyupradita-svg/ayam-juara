@@ -46,11 +46,3 @@ ayam-juara/
 ├── assets/menu/   (foto menu, dipakai lewat properti `foto` di js/data.js)
 └── js/ data.js, app.js, home.js, menu.js, checkout.js, struk.js, riwayat.js, admin.js, login.js, jquery.min.js
 ```
-
-## Cara menjalankan
-Buka `index.html` di browser (tidak perlu server). Butuh internet hanya untuk Google Fonts.
-
-## Cara publish (GitHub Pages)
-1. Buat repository baru di GitHub, upload semua isi folder ini
-2. Settings → Pages → Source: `main` branch, folder `/ (root)` → Save
-3. Link website: `https://USERNAME.github.io/NAMA-REPO/`
