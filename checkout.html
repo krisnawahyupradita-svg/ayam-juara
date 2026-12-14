@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- HTML5: deklarasi doctype supaya browser memakai mode standar modern. -->
+<!-- Atribut lang="id" memberi tahu browser dan screen reader bahwa isi halaman berbahasa Indonesia. -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- VIEWPORT: wajib untuk responsive. Lebar layar = lebar perangkat, jadi media query CSS bisa bekerja di HP. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Ayam Juara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Menghubungkan SEMUA halaman ke satu file CSS yang sama (css/style.css) supaya tampilan konsisten. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SEMANTIC HTML: <header> + <nav> untuk navigasi utama. Link antar halaman ada di sini (syarat minimal 3 halaman saling terhubung). -->
+<header class="navbar">
+  <nav class="container nav-inner" aria-label="Navigasi utama">
+    <a href="index.html" class="logo"><span class="logo-ico">🍗</span><span>Ayam<em>Juara</em></span></a>
+    <!-- Tombol hamburger (muncul di layar kecil). Diatur oleh addEventListener di app.js untuk buka/tutup menu. -->
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html" class="cart-link active">Keranjang <span class="cart-badge">0</span></a>
+      <a href="riwayat.html">Cek Pesanan</a>
+      <a href="login.html" class="nav-admin">Admin</a>
+    </div>
+  </nav>
+</header>
+
+<!-- <main> = isi utama halaman (hanya boleh ada satu per halaman). -->
+<main>
+  <!-- Judul halaman checkout. -->
+  <section class="page-head">
+    <div class="container">
+      <h1>Checkout Pesanan</h1>
+      <p>Lengkapi data pemesan, pilih pembayaran, dan selesaikan pesananmu.</p>
+    </div>
+  </section>
+
+  <div class="wrap container">
+    <!-- LAYOUT 2 KOLOM (CSS Grid): kiri form pemesan, kanan ringkasan pesanan. -->
+    <div class="co-layout">
+
+      <!-- FORM PEMESAN: atribut novalidate mematikan validasi bawaan browser, karena validasi dibuat sendiri dengan JavaScript (objek aturan + regex) di checkout.js. -->
+      <!-- FORM -->
+      <form class="panel" id="formOrder" novalidate>
+        <h2>Data Pemesan</h2>
+
+        <div class="row2">
+          <!-- Setiap input dibungkus div.field. Saat salah, JS menambah class 'invalid' sehingga pesan di <div class="err"> tampil. -->
+          <div class="field" id="f-nama">
+            <label for="nama">Nama Lengkap *</label>
+            <input type="text" id="nama" name="nama" placeholder="Contoh: Budi Santoso" autocomplete="name">
+            <div class="err">Nama wajib diisi (minimal 3 huruf, tanpa angka).</div>
+          </div>
+          <div class="field" id="f-hp">
+            <label for="hp">No. HP / WhatsApp *</label>
+            <!-- Input HP. Divalidasi regex: harus diawali 08 dan 10-13 digit. -->
+            <input type="tel" id="hp" name="hp" placeholder="08123456789" autocomplete="tel">
+            <div class="err">Nomor HP harus diawali 08 dan 10-13 digit.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <!-- RADIO BUTTON tipe pesanan (Dine-in / Take Away / Antar). Saat dipilih, JS mengatur field mana yang tampil (meja atau alamat) dengan jQuery slideUp/slideDown. -->
+          <span class="lbl">Tipe Pesanan *</span>
+          <div class="opt-group">
+            <label class="opt"><input type="radio" name="tipe" value="dinein" checked><span class="box">Dine-in</span></label>
+            <label class="opt"><input type="radio" name="tipe" value="takeaway"><span class="box">Take Away</span></label>
+            <label class="opt"><input type="radio" name="tipe" value="delivery"><span class="box">Antar (+Rp 8.000)</span></label>
+          </div>
+        </div>
+
+        <!-- Field nomor meja: hanya tampil untuk Dine-in. Validasi angka 1 sampai 30. -->
+        <div class="field" id="f-meja">
+          <label for="meja">Nomor Meja *</label>
+          <input type="number" id="meja" name="meja" min="1" max="30" placeholder="1 - 30">
+          <div class="err">Nomor meja harus antara 1 sampai 30.</div>
+        </div>
+
+        <!-- Field alamat: tersembunyi (class hidden) dan baru tampil jika memilih Antar (delivery). -->
+        <div class="field hidden" id="f-alamat">
+          <label for="alamat">Alamat Pengantaran *</label>
+          <textarea id="alamat" name="alamat" rows="3" placeholder="Nama jalan, nomor rumah, RT/RW, patokan"></textarea>
+          <div class="err">Alamat wajib diisi (minimal 10 karakter).</div>
+        </div>
+
+        <div class="field" id="f-bayar">
+          <label for="bayar">Metode Pembayaran *</label>
+          <!-- Dropdown metode pembayaran. Divalidasi: tidak boleh kosong. -->
+          <select id="bayar" name="bayar">
+            <option value="">-- Pilih metode --</option>
+            <option value="Tunai">Tunai (bayar di kasir / kurir)</option>
+            <option value="QRIS">QRIS</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="E-Wallet">E-Wallet (GoPay / OVO / DANA)</option>
+          </select>
+          <div class="err">Pilih metode pembayaran.</div>
+        </div>
+
+        <div class="field">
+          <label for="catatan">Catatan (opsional)</label>
+          <textarea id="catatan" name="catatan" rows="2" placeholder="Misal: sambal dipisah, level pedas 3, tanpa timun"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="voucher">Kode Voucher</label>
+          <!-- Input voucher + tombol Pakai. Tombol ditangani jQuery click; kode dicek ke CONFIG.vouchers di data.js. -->
+          <div class="voucher">
+            <input type="text" id="voucher" placeholder="AYAMJUARA10" maxlength="20">
+            <button type="button" class="btn btn-dark btn-sm" id="btnVoucher">Pakai</button>
+          </div>
+          <div class="v-msg" id="vMsg"></div>
+        </div>
+
+        <!-- Tombol submit. Event 'submit' ditangkap checkout.js, divalidasi, lalu pesanan disimpan ke localStorage. -->
+        <button type="submit" class="btn btn-primary btn-block" id="btnBayar">Buat Pesanan</button>
+      </form>
+
+      <!-- RINGKASAN: daftar item (#ringkasan), subtotal, diskon, pajak, ongkir, total. Semua angka dihitung ulang oleh hitungUlang() di checkout.js. -->
+      <!-- RINGKASAN -->
+      <aside class="panel" style="position:sticky;top:90px" aria-label="Ringkasan pesanan">
+        <h2>Ringkasan <small id="jmlItem"></small></h2>
+        <div class="mini-list" id="ringkasan"></div>
+        <div style="border-top:2px dashed #ecd9bf;margin-top:.6rem;padding-top:1rem">
+          <div class="sum-row"><span>Subtotal</span><span id="rSub">Rp 0</span></div>
+          <div class="sum-row disc hidden" id="rowDisc"><span>Diskon voucher</span><span id="rDisc">- Rp 0</span></div>
+          <div class="sum-row"><span>Pajak 10%</span><span id="rPajak">Rp 0</span></div>
+          <div class="sum-row hidden" id="rowOngkir"><span>Biaya antar</span><span id="rOngkir">Rp 0</span></div>
+          <div class="sum-row total"><span>Total Bayar</span><span id="rTotal">Rp 0</span></div>
+        </div>
+        <a href="menu.html" class="btn btn-outline btn-block btn-sm">+ Tambah Menu Lagi</a>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- MODAL STRUK: kotak popup yang muncul setelah pesanan berhasil. Isi struk dibuat oleh buatStruk() di struk.js. -->
+<!-- MODAL STRUK -->
+<div class="modal" id="modalStruk" role="dialog" aria-modal="true" aria-label="Struk pesanan">
+  <div class="modal-box">
+    <button class="modal-close" id="tutupStruk" aria-label="Tutup">×</button>
+    <div class="success-ico">✓</div>
+    <h2 style="text-align:center;font-size:1.5rem;margin-bottom:1rem">Pesanan Berhasil!</h2>
+    <div class="receipt" id="isiStruk"></div>
+    <p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:.8rem">Simpan <b>ID Transaksi</b> atau gunakan <b>No. HP</b> kamu untuk cek status di menu Cek Pesanan.</p>
+    <div style="display:flex;gap:.6rem;margin-top:1.2rem">
+      <!-- Link ini diubah JS menjadi riwayat.html?q=ID_TRANSAKSI, jadi klik langsung menampilkan pesanan tadi. -->
+      <a href="riwayat.html" id="linkCek" class="btn btn-primary btn-sm" style="flex:1">Cek Pesanan</a>
+      <a href="menu.html" class="btn btn-outline btn-sm" style="flex:1">Pesan Lagi</a>
+    </div>
+  </div>
+</div>
+
+<!-- SEMANTIC HTML: <footer> berisi identitas kampus/proyek. -->
+<footer>
+  <div class="container">
+    <div class="logo"><span class="logo-ico">🍗</span><span>Ayam<em>Juara</em></span></div>
+    <p class="copy">UAS Pemrograman Web 1 - Universitas Pamulang Kampus Serang · <a href="login.html" style="text-decoration:underline">Admin</a></p>
+  </div>
+</footer>
+
+<!-- URUTAN SCRIPT PENTING: jQuery dulu, lalu data.js (data menu), app.js (fungsi umum), baru script khusus halaman. Script paling bawah supaya elemen HTML sudah ada saat JS jalan. -->
+<script src="js/jquery.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<!-- struk.js dimuat sebelum checkout.js karena checkout memakai fungsi buatStruk(). -->
+<script src="js/struk.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- HTML5: deklarasi doctype supaya browser memakai mode standar modern. -->
+<!-- Atribut lang="id" memberi tahu browser dan screen reader bahwa isi halaman berbahasa Indonesia. -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- VIEWPORT: wajib untuk responsive. Lebar layar = lebar perangkat, jadi media query CSS bisa bekerja di HP. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- SEO: deskripsi singkat halaman yang muncul di hasil pencarian Google. -->
+  <meta name="description" content="Ayam Juara - Restoran ayam goreng, geprek, dan bakar. Pesan online, hitung total otomatis, dan catat transaksi.">
+  <title>Ayam Juara | Restoran Ayam Paling Juara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Menghubungkan SEMUA halaman ke satu file CSS yang sama (css/style.css) supaya tampilan konsisten. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SEMANTIC HTML: <header> + <nav> untuk navigasi utama. Link antar halaman ada di sini (syarat minimal 3 halaman saling terhubung). -->
+<header class="navbar">
+  <nav class="container nav-inner" aria-label="Navigasi utama">
+    <a href="index.html" class="logo"><span class="logo-ico">🍗</span><span>Ayam<em>Juara</em></span></a>
+    <!-- Tombol hamburger (muncul di layar kecil). Diatur oleh addEventListener di app.js untuk buka/tutup menu. -->
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html" class="cart-link">Keranjang <span class="cart-badge">0</span></a>
+      <a href="riwayat.html">Cek Pesanan</a>
+      <a href="login.html" class="nav-admin">Admin</a>
+    </div>
+  </nav>
+</header>
+
+<!-- <main> = isi utama halaman (hanya boleh ada satu per halaman). -->
+<main>
+  <!-- SECTION HERO: bagian pembuka. Ada tombol ajakan (CTA), angka statistik yang dianimasikan jQuery (atribut data-count), dan dekorasi emoji. -->
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">Buka setiap hari 10.00 - 22.00</span>
+        <h1>Ayam Goreng <span class="hl">Paling Juara</span> di Kota Ini!</h1>
+        <p class="lead">Kriuk di luar, juicy di dalam. Pilih menu favoritmu, atur pesanan, dan bayar tanpa antre. Semua dalam satu website.</p>
+        <div class="hero-cta">
+          <a href="menu.html" class="btn btn-primary">Pesan Sekarang →</a>
+          <a href="#paket" class="btn btn-ghost">Lihat Paket Hemat</a>
+        </div>
+        <!-- data-count = target angka. Script home.js membaca atribut ini lalu menganimasikan hitung naik dari 0 dengan jQuery animate(). -->
+        <div class="hero-stats">
+          <div><strong data-count="25000">0</strong><small>Pelanggan puas</small></div>
+          <div><strong data-count="24">0</strong><small>Pilihan menu</small></div>
+          <div><strong data-count="49" data-decimal="1">0</strong><small>Rating rata-rata</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="plate" aria-hidden="true"><span>🍗</span></div>
+        <div class="price-bubble">Mulai dari<b>Rp 18.000</b></div>
+      </div>
+    </div>
+    <div class="wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#fff8ee" d="M0,40 C240,90 480,0 720,30 C960,60 1200,90 1440,30 L1440,70 L0,70 Z"/></svg>
+    </div>
+  </section>
+
+  <!-- SECTION KEUNGGULAN: 4 kartu <article>. Class 'reveal' membuat kartu muncul pelan-pelan saat di-scroll (IntersectionObserver di app.js). -->
+  <!-- KEUNGGULAN -->
+  <section aria-labelledby="t-fitur">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">Kenapa Ayam Juara?</span>
+        <h2 id="t-fitur">Bukan Sekadar Ayam Biasa</h2>
+        <p>Dari dapur kami langsung ke mejamu, dengan bahan segar dan bumbu rahasia turun-temurun.</p>
+      </header>
+      <div class="features">
+        <article class="feat reveal"><div class="ico">01</div><h3>Selalu Fresh</h3><p>Digoreng saat dipesan, bukan stok lama.</p></article>
+        <article class="feat reveal"><div class="ico">02</div><h3>Level Pedas</h3><p>Dari tidak pedas sampai bikin nangis.</p></article>
+        <article class="feat reveal"><div class="ico">03</div><h3>Antar Cepat</h3><p>Pesan online, sampai dalam 30 menit.</p></article>
+        <article class="feat reveal"><div class="ico">04</div><h3>Voucher Hemat</h3><p>Pakai kode promo untuk diskon tambahan.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION MENU FAVORIT: div #favGrid sengaja kosong. Isinya dibuat oleh JavaScript (renderHome di home.js) dari array MENU, lalu tombol + terhubung ke keranjang. -->
+  <!-- MENU FAVORIT -->
+  <section style="background:#fff" aria-labelledby="t-fav">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">Menu Favorit</span>
+        <h2 id="t-fav">Paling Banyak Dipesan</h2>
+        <p>Klik tombol + untuk langsung masukkan ke keranjang.</p>
+      </header>
+      <div class="menu-grid" id="favGrid"></div>
+      <p style="text-align:center;margin-top:2rem"><a href="menu.html" class="btn btn-outline">Lihat Semua Menu</a></p>
+    </div>
+  </section>
+
+  <!-- SECTION PAKET: #paketGrid juga diisi JavaScript (looping dari data paket). -->
+  <!-- PAKET -->
+  <section class="promo" id="paket" aria-labelledby="t-paket">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">Paket Spesial</span>
+        <h2 id="t-paket">Makin Rame, Makin Hemat</h2>
+        <p>Pilihan paket lengkap, sudah termasuk nasi dan minum.</p>
+      </header>
+      <div class="promo-grid" id="paketGrid"></div>
+    </div>
+  </section>
+
+  <!-- SECTION TESTIMONI: tiga .testi-slide digeser otomatis oleh jQuery (fadeIn/fadeOut). Titik navigasi #dots dibuat lewat JS. -->
+  <!-- TESTIMONI (jQuery slider) -->
+  <section aria-labelledby="t-testi">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">Kata Mereka</span>
+        <h2 id="t-testi">Pelanggan Juara</h2>
+      </header>
+      <div class="testi-wrap reveal" id="testi">
+        <div class="testi-slide"><div class="stars">★★★★★</div><blockquote>"Ayam gepreknya juara banget! Sambalnya nampol, kulitnya kriuk sampai gigitan terakhir."</blockquote><div class="who">Dimas Pratama<small>Mahasiswa</small></div></div>
+        <div class="testi-slide"><div class="stars">★★★★★</div><blockquote>"Paket keluarganya puas banget, porsinya melimpah dan harganya masuk akal. Anak-anak suka."</blockquote><div class="who">Bu Rina<small>Ibu rumah tangga</small></div></div>
+        <div class="testi-slide"><div class="stars">★★★★☆</div><blockquote>"Pesan online gampang, total langsung kehitung, tinggal tunggu ayamnya datang."</blockquote><div class="who">Fajar Nugroho<small>Karyawan swasta</small></div></div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION FAQ: accordion. Klik .faq-q akan membuka/menutup jawaban .faq-a memakai jQuery slideToggle(). -->
+  <!-- FAQ (jQuery accordion) -->
+  <section style="background:#fff" aria-labelledby="t-faq">
+    <div class="container">
+      <header class="sec-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="t-faq">Pertanyaan Umum</h2>
+      </header>
+      <div class="faq" id="faq">
+        <div class="faq-item"><button class="faq-q">Bagaimana cara memesan? <i>+</i></button><div class="faq-a">Buka halaman Menu, tekan tombol + pada menu pilihanmu, lalu buka Keranjang untuk mengisi data dan menyelesaikan pesanan.</div></div>
+        <div class="faq-item"><button class="faq-q">Voucher apa saja yang tersedia? <i>+</i></button><div class="faq-a">Coba kode <b>AYAMJUARA10</b> (diskon 10%, min. Rp 30.000), <b>HEMAT5K</b> (potongan Rp 5.000, min. Rp 50.000), atau <b>JUARA20</b> (diskon 20%, min. Rp 100.000).</div></div>
+        <div class="faq-item"><button class="faq-q">Berapa biaya antar? <i>+</i></button><div class="faq-a">Biaya antar flat Rp 8.000 untuk semua area. Pilih Dine-in atau Take Away jika tidak ingin dikenakan ongkir.</div></div>
+        <div class="faq-item"><button class="faq-q">Di mana riwayat pesanan saya? <i>+</i></button><div class="faq-a">Buka menu Cek Pesanan, lalu masukkan No. HP atau ID Transaksi kamu untuk melihat status dan riwayat pesanan.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PINTASAN ADMIN: banner di beranda yang mengarah ke login.html supaya admin mudah masuk. -->
+  <!-- PINTASAN ADMIN -->
+  <section style="padding:2.2rem 0;background:#fff">
+    <div class="container">
+      <div class="admin-strip reveal">
+        <div class="as-ico">A</div>
+        <div class="as-txt"><h3>Kamu Pemilik / Admin Restoran?</h3><p>Masuk ke dashboard untuk melihat pendapatan, menu terlaris, dan mengelola semua transaksi.</p></div>
+        <a href="login.html" class="btn btn-primary">Login Admin →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION KONTAK: alamat, jam buka, telepon, email dalam daftar <ul>. -->
+  <!-- KONTAK -->
+  <section aria-labelledby="t-kontak">
+    <div class="container contact-grid">
+      <div class="info-box reveal">
+        <h3 id="t-kontak">Kunjungi Kami</h3>
+        <ul>
+          <li><span>Jl. Raya Serang-Jakarta, Walantaka, Serang, Banten</span></li>
+          <li><span>Senin - Minggu, 10.00 - 22.00 WIB</span></li>
+          <li><span>0821-2422-5399</span></li>
+          <li><span>halo@ayamjuara.id</span></li>
+        </ul>
+      </div>
+      <div class="info-box reveal" style="background:var(--grad)">
+        <h3 style="color:#fff">Lapar Sekarang?</h3>
+        <p style="margin-bottom:1.4rem">Jangan tunggu lagi. Pilih menu, hitung total, dan nikmati ayam terenak hari ini.</p>
+        <a href="menu.html" class="btn btn-dark">Mulai Pesan</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SEMANTIC HTML: <footer> berisi identitas kampus/proyek. -->
+<footer>
+  <div class="container">
+    <div class="logo"><span class="logo-ico">🍗</span><span>Ayam<em>Juara</em></span></div>
+    <p>Aplikasi Pemesanan Makanan Restoran Ayam</p>
+    <p class="copy">UAS Pemrograman Web 1 - Universitas Pamulang Kampus Serang - Dibuat dengan HTML, CSS, JavaScript &amp; jQuery · <a href="login.html" style="text-decoration:underline">Admin</a></p>
+  </div>
+</footer>
+
+<!-- Tombol kembali ke atas. Muncul saat scroll lewat 400px (diatur jQuery di home.js). -->
+<button class="to-top" id="toTop" aria-label="Kembali ke atas">↑</button>
+
+<!-- URUTAN SCRIPT PENTING: jQuery dulu, lalu data.js (data menu), app.js (fungsi umum), baru script khusus halaman. Script paling bawah supaya elemen HTML sudah ada saat JS jalan. -->
+<script src="js/jquery.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<!-- Script khusus halaman beranda: render kartu menu, counter, slider, FAQ. -->
+<script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- HTML5: deklarasi doctype supaya browser memakai mode standar modern. -->
+<!-- Atribut lang="id" memberi tahu browser dan screen reader bahwa isi halaman berbahasa Indonesia. -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- VIEWPORT: wajib untuk responsive. Lebar layar = lebar perangkat, jadi media query CSS bisa bekerja di HP. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Pesanan | Ayam Juara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Menghubungkan SEMUA halaman ke satu file CSS yang sama (css/style.css) supaya tampilan konsisten. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SEMANTIC HTML: <header> + <nav> untuk navigasi utama. Link antar halaman ada di sini (syarat minimal 3 halaman saling terhubung). -->
+<header class="navbar">
+  <nav class="container nav-inner" aria-label="Navigasi utama">
+    <a href="index.html" class="logo"><span class="logo-ico">🍗</span><span>Ayam<em>Juara</em></span></a>
+    <!-- Tombol hamburger (muncul di layar kecil). Diatur oleh addEventListener di app.js untuk buka/tutup menu. -->
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <a href="menu.html">Menu</a>
+      <a href="checkout.html" class="cart-link">Keranjang <span class="cart-badge">0</span></a>
+      <a href="riwayat.html" class="active">Cek Pesanan</a>
+      <a href="login.html" class="nav-admin">Admin</a>
+    </div>
+  </nav>
+</header>
+
+<!-- <main> = isi utama halaman (hanya boleh ada satu per halaman). -->
+<main>
+  <!-- Judul halaman Cek Pesanan (untuk pelanggan). -->
+  <section class="page-head">
+    <div class="container">
+      <h1>Cek Riwayat Pesanan</h1>
+      <p>Masukkan No. HP atau ID Transaksi untuk melihat status dan riwayat pesananmu.</p>
+    </div>
+  </section>
+
+  <div class="wrap container">
+    <!-- FORM CEK PESANAN: pelanggan memasukkan No. HP ATAU ID Transaksi. Validasi pola (regex) ada di riwayat.js. Halaman ini TIDAK menampilkan pendapatan. -->
+    <form class="panel" id="formCek" novalidate style="max-width:640px;margin:0 auto 1.6rem">
+      <div class="field" id="f-kunci" style="margin-bottom:.8rem">
+        <label for="kunci">No. HP atau ID Transaksi *</label>
+        <div class="voucher">
+          <!-- Satu input untuk dua jenis kunci. JS membedakan: diawali 08 = nomor HP, diawali TRX- = ID transaksi. -->
+          <input type="text" id="kunci" placeholder="08123456789 atau TRX-20261209-00127" style="text-transform:none" autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+        </div>
+        <div class="err">Isi dengan No. HP (08xxxxxxxxxx) atau ID Transaksi (TRX-...).</div>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted)">Pakai <b>No. HP</b> untuk melihat semua pesananmu, atau <b>ID Transaksi</b> untuk satu pesanan tertentu.</p>
+    </form>
+
+    <!-- Wadah hasil pencarian. Kartu pesanan + tracker status dibuat oleh JavaScript (kartuPesanan). -->
+    <div id="hasil" style="max-width:760px;margin:0 auto 4rem"></div>
+  </div>
+</main>
+
+<!-- MODAL STRUK: tampil saat tombol 'Lihat Struk' di kartu pesanan diklik. -->
+<div class="modal" id="modalStruk" role="dialog" aria-modal="true" aria-label="Detail pesanan">
+  <div class="modal-box">
+    <button class="modal-close" id="tutupStruk" aria-label="Tutup">×</button>
+    <div class="receipt" id="isiStruk"></div>
+    <button class="btn btn-primary btn-sm btn-block no-print" style="margin-top:1.2rem" onclick="window.print()">Cetak Struk</button>
+  </div>
+</div>
+
+<!-- SEMANTIC HTML: <footer> berisi identitas kampus/proyek. -->
+<footer>
+  <div class="container">
+    <div class="logo"><span class="logo-ico">🍗</span><span>Ayam<em>Juara</em></span></div>
+    <p class="copy">UAS Pemrograman Web 1 - Universitas Pamulang Kampus Serang · <a href="login.html" style="text-decoration:underline">Admin</a></p>
+  </div>
+</footer>
+
+<!-- URUTAN SCRIPT PENTING: jQuery dulu, lalu data.js (data menu), app.js (fungsi umum), baru script khusus halaman. Script paling bawah supaya elemen HTML sudah ada saat JS jalan. -->
+<script src="js/jquery.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<!-- struk.js dipakai ulang untuk menampilkan struk di modal. -->
+<script src="js/struk.js"></script>
+<script src="js/riwayat.js"></script>
+</body>
+</html>

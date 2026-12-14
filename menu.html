@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- HTML5: deklarasi doctype supaya browser memakai mode standar modern. -->
+<!-- Atribut lang="id" memberi tahu browser dan screen reader bahwa isi halaman berbahasa Indonesia. -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- VIEWPORT: wajib untuk responsive. Lebar layar = lebar perangkat, jadi media query CSS bisa bekerja di HP. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Ayam Juara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Menghubungkan SEMUA halaman ke satu file CSS yang sama (css/style.css) supaya tampilan konsisten. -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!-- Class has-float menambah ruang di bawah halaman agar tombol keranjang melayang di HP tidak menutupi konten. -->
+<body class="has-float">
+
+<!-- SEMANTIC HTML: <header> + <nav> untuk navigasi utama. Link antar halaman ada di sini (syarat minimal 3 halaman saling terhubung). -->
+<header class="navbar">
+  <nav class="container nav-inner" aria-label="Navigasi utama">
+    <a href="index.html" class="logo"><span class="logo-ico">🍗</span><span>Ayam<em>Juara</em></span></a>
+    <!-- Tombol hamburger (muncul di layar kecil). Diatur oleh addEventListener di app.js untuk buka/tutup menu. -->
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Beranda</a>
+      <a href="menu.html" class="active">Menu</a>
+      <a href="checkout.html" class="cart-link">Keranjang <span class="cart-badge">0</span></a>
+      <a href="riwayat.html">Cek Pesanan</a>
+      <a href="login.html" class="nav-admin">Admin</a>
+    </div>
+  </nav>
+</header>
+
+<!-- <main> = isi utama halaman (hanya boleh ada satu per halaman). -->
+<main>
+  <!-- Judul halaman (banner merah di atas). -->
+  <section class="page-head" style="padding-bottom:4.2rem">
+    <div class="container">
+      <h1>Menu Ayam Juara</h1>
+      <p>Pilih menu favoritmu, atur jumlahnya, dan lihat total otomatis.</p>
+    </div>
+  </section>
+
+  <div class="wrap container" style="padding-top:0">
+    <!-- TOOLBAR: kotak pencarian + dropdown urutkan. Event 'input' dan 'change' ditangani menu.js, lalu daftar menu dirender ulang. -->
+    <div class="toolbar">
+      <div class="search-box">
+        <label for="cari" class="sr-only" style="position:absolute;left:-9999px">Cari menu</label>
+        <input type="search" id="cari" placeholder="Cari menu, misal: geprek, teh, paket...">
+      </div>
+      <label for="urut" style="position:absolute;left:-9999px">Urutkan</label>
+      <!-- Dropdown urutan. Nilainya dibaca di menu.js memakai SWITCH-CASE (murah, mahal, rating, nama). -->
+      <select id="urut" class="select">
+        <option value="default">Urutkan: Default</option>
+        <option value="murah">Harga: Termurah</option>
+        <option value="mahal">Harga: Termahal</option>
+        <option value="rating">Rating Tertinggi</option>
+        <option value="nama">Nama A-Z</option>
+      </select>
+    </div>
+
+    <!-- Chip kategori (Semua, Ayam, Paket, dst). Tombolnya dibuat oleh JavaScript dari array KATEGORI. -->
+    <div class="chips" id="chips" role="tablist" aria-label="Kategori menu"></div>
+
+    <!-- LAYOUT 2 KOLOM (CSS Grid): kiri daftar menu, kanan keranjang. Di layar kecil menjadi 1 kolom. -->
+    <div class="shop-layout">
+      <section aria-label="Daftar menu">
+        <p id="hasilInfo" style="color:var(--muted);margin-bottom:1rem;font-size:.9rem"></p>
+        <!-- Wadah kartu menu. Isinya dibuat lewat renderMenu() di menu.js (looping dengan map). -->
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <!-- SEMANTIC HTML: <aside> = panel samping keranjang. Isi #cartItems dan angka subtotal/pajak/total diperbarui oleh renderCart() setiap keranjang berubah. -->
+      <aside class="cart-panel" id="cartPanel" aria-label="Keranjang belanja">
+        <div class="cart-head">
+          <h3>Pesananmu</h3>
+          <button class="btn btn-sm btn-ghost" id="btnKosong" style="padding:.3rem .8rem">Kosongkan</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-foot">
+          <div class="sum-row"><span>Subtotal</span><span id="sSub">Rp 0</span></div>
+          <div class="sum-row"><span>Pajak 10%</span><span id="sPajak">Rp 0</span></div>
+          <div class="sum-row total"><span>Total</span><span id="sTotal">Rp 0</span></div>
+          <a href="checkout.html" class="btn btn-primary btn-block" id="btnCheckout">Lanjut Checkout →</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- Tombol keranjang melayang khusus HP. Klik akan scroll ke panel keranjang (anchor #cartPanel). -->
+<a href="#cartPanel" class="float-cart kosong" id="floatCart" aria-label="Lihat pesanan"><span><b id="fcJml">0</b> item</span><span id="fcTotal">Rp 0</span></a>
+
+<!-- SEMANTIC HTML: <footer> berisi identitas kampus/proyek. -->
+<footer>
+  <div class="container">
+    <div class="logo"><span class="logo-ico">🍗</span><span>Ayam<em>Juara</em></span></div>
+    <p class="copy">UAS Pemrograman Web 1 - Universitas Pamulang Kampus Serang · <a href="login.html" style="text-decoration:underline">Admin</a></p>
+  </div>
+</footer>
+
+<!-- URUTAN SCRIPT PENTING: jQuery dulu, lalu data.js (data menu), app.js (fungsi umum), baru script khusus halaman. Script paling bawah supaya elemen HTML sudah ada saat JS jalan. -->
+<script src="js/jquery.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+/* ============================================================
+   AYAM JUARA - Stylesheet utama (responsif, mobile-first)
+   ============================================================ */
+/* CSS VARIABLES: warna, radius, bayangan, gradasi disimpan sekali di sini lalu dipakai di mana-mana lewat var(--nama). Ganti warna tema cukup ubah di blok ini. */
+:root {
+  --red: #e4351b;
+  --red-dark: #b8240f;
+  --orange: #ff7a1a;
+  --yellow: #ffc233;
+  --cream: #fff8ee;
+  --cream-2: #ffefd6;
+  --brown: #24130e;
+  --brown-2: #3a2118;
+  --text: #2b1b15;
+  --muted: #7d6a60;
+  --white: #fff;
+  --green: #1f9d57;
+  --radius: 22px;
+  --shadow: 0 12px 34px rgba(60, 20, 8, .13);
+  --shadow-sm: 0 4px 14px rgba(60, 20, 8, .1);
+  --grad: linear-gradient(135deg, var(--red) 0%, var(--orange) 100%);
+}
+
+/* RESET: hapus margin/padding bawaan browser dan pakai box-sizing border-box supaya lebar elemen sudah termasuk padding + border. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* Scroll halus saat klik link anchor (misal #cartPanel, #paket). */
+html { scroll-behavior: smooth; }
+/* Gaya dasar seluruh halaman: font Poppins (fallback system-ui), warna latar krem, overflow-x hidden mencegah geser horizontal di HP. */
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+/* Gambar tidak pernah melebihi lebar wadahnya (dasar responsive image). */
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+/* CONTAINER: lebar maksimal 1180px tapi memakai min() agar di layar kecil jadi 92%. margin-inline:auto = rata tengah. */
+.container { width: min(1180px, 92%); margin-inline: auto; }
+h1, h2, h3 { font-family: 'Lilita One', 'Poppins', sans-serif; font-weight: 400; line-height: 1.15; letter-spacing: .3px; }
+
+/* ---------- Tombol ---------- */
+/* KOMPONEN TOMBOL: .btn sebagai dasar, varian warna (primary/ghost/outline/dark) dan ukuran (sm/block) ditumpuk lewat class tambahan. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .8rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: .95rem;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 20px rgba(228, 53, 27, .35); }
+.btn-primary:hover { box-shadow: 0 12px 26px rgba(228, 53, 27, .45); }
+.btn-ghost { background: rgba(255, 255, 255, .15); color: #fff; border: 2px solid rgba(255, 255, 255, .6); }
+.btn-ghost:hover { background: #fff; color: var(--red); }
+.btn-outline { border: 2px solid var(--red); color: var(--red); }
+.btn-outline:hover { background: var(--red); color: #fff; }
+.btn-dark { background: var(--brown); color: #fff; }
+.btn-sm { padding: .45rem 1rem; font-size: .82rem; }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* ---------- Navbar ---------- */
+/* NAVBAR: position sticky membuat menu menempel di atas saat scroll. backdrop-filter blur memberi efek kaca. */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(36, 19, 14, .92); backdrop-filter: blur(12px);
+  color: #fff; transition: box-shadow .3s;
+}
+.navbar.scrolled { box-shadow: 0 6px 24px rgba(0, 0, 0, .3); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: .6rem; font-family: 'Lilita One', 'Poppins', sans-serif; font-weight: 700; font-size: 1.55rem; }
+.logo .logo-ico {
+  width: 42px; height: 42px; border-radius: 50%; background: var(--grad);
+  display: grid; place-items: center; font-size: 1.4rem; box-shadow: 0 0 0 3px rgba(255, 194, 51, .35);
+}
+.logo span em { font-style: normal; color: var(--yellow); }
+/* Daftar link navigasi memakai FLEXBOX (berjajar ke samping). Di HP diubah jadi dropdown lewat media query. */
+.nav-links { display: flex; align-items: center; gap: .4rem; }
+.nav-links a {
+  padding: .5rem 1rem; border-radius: 999px; font-weight: 500; font-size: .93rem;
+  transition: background .2s, color .2s;
+}
+.nav-links a:hover { background: rgba(255, 255, 255, .12); }
+.nav-links a.active { background: var(--grad); }
+.cart-link { position: relative; }
+/* Lencana jumlah item di keranjang. Class .bump (ditambah JS) membuatnya membesar sebentar sebagai animasi. */
+.cart-badge {
+  position: absolute; top: -4px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px;
+  background: var(--yellow); color: var(--brown); border-radius: 999px; font-size: .72rem; font-weight: 700;
+  display: grid; place-items: center; transition: transform .3s;
+}
+.cart-badge.bump { transform: scale(1.5); }
+.burger { display: none; color: #fff; font-size: 1.7rem; width: 44px; height: 44px; }
+
+/* ---------- Hero ---------- */
+/* HERO: latar gelap + gradasi. Dipakai juga overflow hidden untuk memotong dekorasi. */
+.hero {
+  position: relative; background: var(--brown); color: #fff; overflow: hidden;
+  padding: 5rem 0 7rem;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(255, 122, 26, .45), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(228, 53, 27, .5), transparent 45%);
+}
+/* CSS GRID 2 kolom (teks kiri 1.1fr, visual kanan .9fr). Di HP jadi 1 kolom. */
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 2rem; position: relative; z-index: 2; }
+.hero .tag {
+  display: inline-block; background: rgba(255, 194, 51, .18); color: var(--yellow);
+  padding: .35rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 600; margin-bottom: 1rem;
+  border: 1px solid rgba(255, 194, 51, .4);
+}
+/* clamp(min, ideal, max): ukuran font otomatis menyesuaikan lebar layar tanpa media query. */
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.6rem); margin-bottom: 1rem; }
+.hero h1 .hl { color: var(--yellow); display: inline-block; position: relative; }
+.hero h1 .hl::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 10px;
+  background: var(--red); z-index: -1; border-radius: 6px; transform: rotate(-1deg);
+}
+.hero p.lead { color: #ead9cf; max-width: 520px; margin-bottom: 1.8rem; font-size: 1.05rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .9rem; }
+.hero-stats { display: flex; gap: 2.2rem; margin-top: 2.4rem; flex-wrap: wrap; }
+.hero-stats strong { display: block; font-family: 'Lilita One', 'Poppins', sans-serif; font-size: 2rem; color: var(--yellow); }
+.hero-stats small { color: #cdb9ae; }
+
+.hero-visual { position: relative; display: grid; place-items: center; min-height: 380px; }
+.plate {
+  width: min(380px, 80vw); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3d9, var(--yellow) 60%, var(--orange));
+  display: grid; place-items: center; font-size: clamp(7rem, 20vw, 11rem);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .45), inset 0 -14px 30px rgba(180, 60, 0, .35);
+  animation: float 5s ease-in-out infinite;
+}
+.plate span { filter: drop-shadow(0 12px 12px rgba(0, 0, 0, .35)); }
+.float-emoji { position: absolute; font-size: 2.6rem; animation: float 4s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .3)); }
+.float-emoji.e1 { top: 6%; left: 4%; animation-delay: .4s; }
+.float-emoji.e2 { bottom: 8%; left: 10%; animation-delay: 1.2s; font-size: 3rem; }
+.float-emoji.e3 { top: 12%; right: 2%; animation-delay: .8s; }
+.float-emoji.e4 { bottom: 14%; right: 6%; animation-delay: 1.6s; font-size: 2.2rem; }
+.price-bubble {
+  position: absolute; bottom: 4%; right: 0; background: #fff; color: var(--text);
+  padding: .6rem 1.1rem; border-radius: 18px; box-shadow: var(--shadow); font-size: .8rem; transform: rotate(4deg);
+}
+.price-bubble b { display: block; color: var(--red); font-family: 'Lilita One', 'Poppins', sans-serif; font-size: 1.4rem; }
+/* ANIMASI: emoji melayang naik-turun terus-menerus (dipakai .float-emoji). */
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(3deg); } }
+.wave { position: absolute; bottom: -1px; left: 0; width: 100%; line-height: 0; z-index: 3; }
+.wave svg { width: 100%; height: 70px; }
+
+/* ---------- Section ---------- */
+/* Jarak vertikal standar antar section. */
+section { padding: 4.5rem 0; }
+.sec-head { text-align: center; max-width: 620px; margin: 0 auto 2.8rem; }
+.sec-head .eyebrow { color: var(--red); font-weight: 700; letter-spacing: 2px; font-size: .8rem; text-transform: uppercase; }
+.sec-head h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin: .3rem 0 .6rem; }
+.sec-head p { color: var(--muted); }
+
+/* ---------- Kartu fitur ---------- */
+/* GRID 4 kolom untuk kartu keunggulan (turun jadi 2 dan 1 kolom di layar kecil). */
+.features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3rem; }
+.feat {
+  background: #fff; border-radius: var(--radius); padding: 1.8rem 1.4rem; text-align: center;
+  box-shadow: var(--shadow-sm); transition: transform .3s, box-shadow .3s; border: 1px solid #f4e3cd;
+}
+.feat:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+.feat .ico {
+  width: 66px; height: 66px; margin: 0 auto 1rem; border-radius: 20px; background: var(--cream-2);
+  display: grid; place-items: center; font-size: 2rem;
+}
+.feat h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+.feat p { font-size: .88rem; color: var(--muted); }
+
+/* ---------- Kartu menu ---------- */
+/* GRID RESPONSIVE OTOMATIS: repeat(auto-fill, minmax(250px,1fr)) = jumlah kolom menyesuaikan lebar layar, tiap kartu minimal 250px. */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; }
+/* KARTU MENU: flex-direction column agar gambar, teks, harga tersusun ke bawah. Transition membuat efek naik halus saat di-hover. */
+.card {
+  background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; border: 1px solid #f4e3cd;
+}
+.card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+/* Kotak foto menu. position relative supaya foto (absolute) dan badge bisa ditumpuk di dalamnya. */
+.card-img {
+  position: relative; height: 170px; display: grid; place-items: center; font-size: 5rem; overflow: hidden;
+}
+.card-img span { transition: transform .4s; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .25)); }
+.card:hover .card-img span { transform: scale(1.18) rotate(-6deg); }
+/* Warna latar cadangan per kategori (muncul kalau foto gagal dimuat dan diganti emoji). */
+.card-img.t-ayam { background: linear-gradient(135deg, #ffd27a, #ff9a3c); }
+.card-img.t-paket { background: linear-gradient(135deg, #ff9a8b, #e4351b); }
+.card-img.t-side { background: linear-gradient(135deg, #f9e79f, #f0b84a); }
+.card-img.t-minuman { background: linear-gradient(135deg, #a8e6cf, #3cb3a0); }
+.badge {
+  position: absolute; top: 12px; left: 12px; background: var(--brown); color: var(--yellow);
+  padding: .2rem .75rem; border-radius: 999px; font-size: .72rem; font-weight: 700;
+}
+.badge.hot { background: var(--red); color: #fff; }
+.card-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+.card-body h3 { font-size: 1.25rem; margin-bottom: .2rem; }
+.card-body p { font-size: .83rem; color: var(--muted); flex: 1; margin-bottom: .8rem; }
+.rating { color: var(--orange); font-size: .8rem; font-weight: 600; margin-bottom: .3rem; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.price { font-family: 'Lilita One', 'Poppins', sans-serif; font-size: 1.35rem; color: var(--red); }
+/* Tombol bulat + untuk menambah ke keranjang. Hover memutar 90 derajat. */
+.add-btn {
+  background: var(--grad); color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem; font-weight: 700;
+  display: grid; place-items: center; box-shadow: 0 6px 14px rgba(228, 53, 27, .4); transition: transform .2s;
+}
+.add-btn:hover { transform: scale(1.15) rotate(90deg); }
+.add-btn.pop { animation: pop .4s; }
+@keyframes pop { 50% { transform: scale(1.4); } }
+
+/* ---------- Paket promo ---------- */
+/* SECTION PAKET: latar coklat gelap dengan dekorasi ayam transparan lewat ::before. */
+.promo { background: var(--brown); color: #fff; position: relative; overflow: hidden; }
+.promo .sec-head p { color: #cdb9ae; }
+.promo .sec-head .eyebrow { color: var(--yellow); }
+.promo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; position: relative; }
+.promo-card {
+  background: linear-gradient(160deg, var(--brown-2), #2d1710); border: 1px solid rgba(255, 194, 51, .25);
+  border-radius: var(--radius); padding: 2rem 1.6rem; text-align: center; transition: transform .3s, border-color .3s;
+}
+.promo-card:hover { transform: translateY(-8px); border-color: var(--yellow); }
+.promo-card .big { font-size: 3.6rem; }
+.promo-card h3 { font-size: 1.5rem; color: var(--yellow); margin: .4rem 0; }
+.promo-card p { color: #cdb9ae; font-size: .88rem; margin-bottom: 1rem; min-height: 44px; }
+.promo-card .price { color: #fff; display: block; margin-bottom: 1rem; font-size: 1.7rem; }
+
+/* ---------- Testimoni (jQuery slider) ---------- */
+.testi-wrap { max-width: 720px; margin: 0 auto; text-align: center; position: relative; }
+/* SLIDER TESTIMONI: semua slide disembunyikan (display none); jQuery yang memunculkan satu per satu (fadeIn). */
+.testi-slide { display: none; background: #fff; padding: 2.2rem; border-radius: var(--radius); box-shadow: var(--shadow); }
+.testi-slide:first-child { display: block; }
+.testi-slide .stars { color: var(--orange); font-size: 1.2rem; letter-spacing: 3px; }
+.testi-slide blockquote { font-size: 1.1rem; margin: .8rem 0 1.1rem; font-style: italic; }
+.testi-slide .who { font-weight: 700; }
+.testi-slide .who small { display: block; color: var(--muted); font-weight: 400; }
+.dots { display: flex; justify-content: center; gap: .5rem; margin-top: 1.2rem; }
+.dots button { width: 11px; height: 11px; border-radius: 50%; background: #e2cfb8; transition: all .3s; }
+.dots button.on { background: var(--red); width: 30px; border-radius: 8px; }
+
+/* ---------- FAQ (jQuery accordion) ---------- */
+.faq { max-width: 760px; margin: 0 auto; }
+.faq-item { background: #fff; border-radius: 16px; margin-bottom: .8rem; box-shadow: var(--shadow-sm); overflow: hidden; border: 1px solid #f4e3cd; }
+.faq-q { width: 100%; text-align: left; padding: 1.05rem 1.3rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.faq-q i { font-style: normal; color: var(--red); font-size: 1.4rem; transition: transform .3s; }
+.faq-item.open .faq-q i { transform: rotate(45deg); }
+/* ACCORDION: jawaban tersembunyi, dibuka/tutup oleh jQuery slideToggle(). */
+.faq-a { display: none; padding: 0 1.3rem 1.2rem; color: var(--muted); font-size: .93rem; }
+
+/* ---------- Kontak ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.info-box { background: var(--brown); color: #fff; border-radius: var(--radius); padding: 2rem; }
+.info-box h3 { color: var(--yellow); font-size: 1.6rem; margin-bottom: 1rem; }
+.info-box li { padding: .55rem 0; border-bottom: 1px dashed rgba(255, 255, 255, .15); display: flex; gap: .8rem; }
+.info-box li:last-child { border: 0; }
+
+/* ---------- Footer ---------- */
+/* Gaya footer. */
+footer { background: #170c08; color: #cdb9ae; padding: 2.5rem 0 1.5rem; text-align: center; font-size: .9rem; }
+footer .logo { justify-content: center; color: #fff; margin-bottom: .6rem; }
+footer .copy { margin-top: 1rem; font-size: .8rem; opacity: .7; }
+
+/* ---------- Page header (halaman dalam) ---------- */
+/* Banner judul untuk halaman dalam (menu, checkout, riwayat, login, admin). */
+.page-head { background: var(--brown); color: #fff; padding: 3.2rem 0 4.2rem; position: relative; text-align: center;
+  background-image: radial-gradient(circle at 85% 10%, rgba(255, 122, 26, .4), transparent 45%), radial-gradient(circle at 10% 100%, rgba(228, 53, 27, .45), transparent 45%); }
+.page-head h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.page-head p { color: #ead9cf; }
+.page-head + .wrap { margin-top: -2rem; position: relative; z-index: 5; }
+
+/* ---------- Toolbar menu ---------- */
+/* Baris pencarian + filter. flex-wrap supaya turun ke baris baru di layar sempit. */
+.toolbar { background: #fff; border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-bottom: 1.6rem; }
+.search-box { flex: 1; min-width: 220px; position: relative; }
+.search-box input { width: 100%; padding: .75rem 1.2rem; border: 2px solid #f0dfc9; border-radius: 999px; background: var(--cream); outline: none; transition: border .2s; }
+.search-box input:focus { border-color: var(--orange); }
+.select { padding: .75rem 1.1rem; border: 2px solid #f0dfc9; border-radius: 999px; background: var(--cream); outline: none; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }
+.chip { padding: .55rem 1.2rem; border-radius: 999px; background: #fff; font-weight: 600; font-size: .9rem; border: 2px solid #f0dfc9; transition: all .2s; }
+.chip:hover { border-color: var(--orange); }
+/* State chip kategori aktif (class 'on' ditambah JS saat chip diklik). */
+.chip.on { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 6px 14px rgba(228, 53, 27, .3); }
+.empty { text-align: center; padding: 3rem 1rem; color: var(--muted); grid-column: 1/-1; }
+.empty .big { font-size: 4rem; }
+
+/* ---------- Layout menu + keranjang ---------- */
+/* LAYOUT MENU: GRID 2 kolom (daftar menu fleksibel 1fr + keranjang 360px). */
+.shop-layout { display: grid; grid-template-columns: 1fr 360px; gap: 1.6rem; align-items: start; padding-bottom: 4rem; }
+/* Panel keranjang. Di desktop sticky mengikuti scroll, di HP jadi static. */
+.cart-panel { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); position: sticky; top: 90px; overflow: hidden; border: 1px solid #f4e3cd; }
+.cart-head { background: var(--grad); color: #fff; padding: 1rem 1.3rem; display: flex; justify-content: space-between; align-items: center; }
+.cart-head h3 { font-size: 1.4rem; }
+.cart-items { max-height: 380px; overflow-y: auto; padding: .5rem 1rem; }
+/* Satu baris item keranjang: GRID 3 kolom (ikon 44px, nama, jumlah/hapus). */
+.cart-row { display: grid; grid-template-columns: 44px 1fr auto; gap: .7rem; padding: .8rem 0; border-bottom: 1px dashed #ecd9bf; align-items: center; }
+.cart-row:last-child { border: 0; }
+.cart-row .em { position: relative; overflow: hidden; width: 44px; height: 44px; border-radius: 12px; background: var(--cream-2); display: grid; place-items: center; font-size: 1.6rem; }
+.cart-row .nm { font-weight: 600; font-size: .88rem; line-height: 1.25; }
+.cart-row .sub { font-size: .78rem; color: var(--muted); }
+/* Kontrol jumlah (- 1 +). */
+.qty { display: inline-flex; align-items: center; gap: .15rem; background: var(--cream); border-radius: 999px; margin-top: .3rem; }
+.qty button { width: 26px; height: 26px; border-radius: 50%; font-weight: 700; color: var(--red); }
+.qty button:hover { background: var(--red); color: #fff; }
+.qty span { min-width: 22px; text-align: center; font-weight: 600; font-size: .85rem; }
+.rm { color: #c4a99a; font-size: 1.1rem; }
+.rm:hover { color: var(--red); }
+.cart-empty { text-align: center; padding: 2.2rem 1rem; color: var(--muted); }
+.cart-empty .big { font-size: 3rem; }
+.cart-foot { padding: 1rem 1.3rem 1.3rem; border-top: 2px dashed #ecd9bf; }
+/* Baris ringkasan harga (label kiri, angka kanan) memakai flex space-between. */
+.sum-row { display: flex; justify-content: space-between; font-size: .9rem; padding: .15rem 0; }
+.sum-row.total { font-size: 1.15rem; font-weight: 700; color: var(--red); margin: .5rem 0 1rem; padding-top: .6rem; border-top: 1px solid #ecd9bf; }
+.sum-row.disc { color: var(--green); }
+
+/* ---------- Checkout ---------- */
+/* LAYOUT CHECKOUT: GRID 2 kolom (form 1.15fr, ringkasan .85fr). */
+.co-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.6rem; align-items: start; padding-bottom: 4rem; }
+.panel { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.8rem; border: 1px solid #f4e3cd; }
+.panel h2 { font-size: 1.6rem; margin-bottom: 1.2rem; }
+.panel h2 small { font-family: 'Poppins'; font-size: .8rem; color: var(--muted); }
+/* Pembungkus satu input. Tiga state: biasa, .invalid (merah), .valid (hijau) yang di-toggle JavaScript saat validasi. */
+.field { margin-bottom: 1.1rem; }
+.field label, .field .lbl { display: block; font-weight: 600; font-size: .88rem; margin-bottom: .35rem; }
+.field input[type=text], .field input[type=tel], .field input[type=number], .field input[type=password], .field input[type=email], .field textarea, .field select {
+  width: 100%; padding: .8rem 1rem; border: 2px solid #f0dfc9; border-radius: 14px; background: var(--cream); outline: none; transition: border .2s, background .2s;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--orange); background: #fff; }
+.field.invalid input, .field.invalid textarea, .field.invalid select { border-color: var(--red); background: #fff2ef; }
+.field.valid input, .field.valid textarea { border-color: var(--green); }
+/* Pesan error disembunyikan; baru tampil jika .field memiliki class invalid (lihat aturan di bawahnya). */
+.err { display: none; color: var(--red); font-size: .78rem; margin-top: .3rem; font-weight: 500; }
+.field.invalid .err { display: block; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+/* Pilihan Dine-in / Take Away / Antar: GRID 3 kolom. */
+.opt-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.opt { position: relative; }
+/* Radio asli disembunyikan (opacity 0) tapi tetap bisa diklik; tampilannya diganti kotak .box. */
+.opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.opt .box { display: block; border: 2px solid #f0dfc9; border-radius: 14px; padding: .8rem .4rem; text-align: center; background: var(--cream); font-size: .85rem; font-weight: 600; transition: all .2s; }
+.opt .box b { display: block; font-size: 1.5rem; }
+/* Selector sibling (+): saat radio dipilih, kotak .box di sebelahnya diberi warna merah. */
+.opt input:checked + .box { border-color: var(--red); background: #fff1ec; color: var(--red); box-shadow: 0 6px 14px rgba(228, 53, 27, .18); }
+.opt input:focus-visible + .box { outline: 3px solid var(--yellow); }
+.voucher { display: flex; gap: .5rem; }
+.voucher input { flex: 1; text-transform: uppercase; }
+.v-msg { font-size: .8rem; margin-top: .3rem; font-weight: 500; }
+.v-msg.ok { color: var(--green); }
+.v-msg.bad { color: var(--red); }
+/* Utility untuk menyembunyikan elemen. !important supaya menang atas aturan lain. */
+.hidden { display: none !important; }
+.mini-list .cart-row { grid-template-columns: 44px 1fr auto; }
+.mini-list .amt { font-weight: 700; font-size: .9rem; }
+
+/* ---------- Riwayat ---------- */
+/* Kartu statistik dashboard admin: GRID 4 kolom. */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 1.6rem; }
+.stat { background: #fff; border-radius: var(--radius); padding: 1.3rem 1.4rem; box-shadow: var(--shadow); border-left: 6px solid var(--orange); }
+.stat:nth-child(2) { border-color: var(--green); }
+.stat:nth-child(3) { border-color: var(--red); }
+.stat:nth-child(4) { border-color: var(--yellow); }
+.stat small { color: var(--muted); font-weight: 500; }
+.stat strong { display: block; font-family: 'Lilita One', 'Poppins', sans-serif; font-size: 1.8rem; line-height: 1.2; }
+/* Pembungkus tabel supaya bisa digeser horizontal bila sempit. */
+.table-wrap { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; margin-bottom: 4rem; border: 1px solid #f4e3cd; }
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+th { background: var(--brown); color: #fff; text-align: left; padding: .9rem 1rem; font-size: .85rem; white-space: nowrap; }
+td { padding: .9rem 1rem; border-bottom: 1px solid #f4e3cd; font-size: .88rem; vertical-align: middle; }
+tr:hover td { background: #fffaf2; }
+.st { display: inline-block; padding: .25rem .8rem; border-radius: 999px; font-size: .75rem; font-weight: 700; }
+/* Warna badge status pesanan (Diproses kuning, Disajikan biru, Selesai hijau). Nama class sama dengan teks status dari JS. */
+.st.Diproses { background: #fff1cc; color: #a36a00; }
+.st.Disajikan { background: #dbeafe; color: #1d4ed8; }
+.st.Selesai { background: #d8f5e4; color: #14773f; }
+.act { display: flex; gap: .4rem; flex-wrap: wrap; }
+.mini-btn { padding: .3rem .7rem; border-radius: 8px; font-size: .75rem; font-weight: 600; background: var(--cream-2); transition: background .2s; }
+.mini-btn:hover { background: var(--yellow); }
+.mini-btn.del:hover { background: var(--red); color: #fff; }
+
+/* ---------- Modal ---------- */
+/* MODAL/POPUP: fixed menutupi layar, awalnya tersembunyi. Class .show (ditambah JS) menampilkannya. */
+.modal { position: fixed; inset: 0; background: rgba(20, 8, 4, .7); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 300; padding: 1rem; }
+.modal.show { display: grid; animation: fade .25s; }
+@keyframes fade { from { opacity: 0; } }
+.modal-box { background: #fff; border-radius: var(--radius); width: min(440px, 100%); max-height: 92vh; overflow-y: auto; padding: 2rem; animation: up .3s; position: relative; }
+@keyframes up { from { transform: translateY(30px); opacity: 0; } }
+.modal-close { position: absolute; top: 12px; right: 16px; font-size: 1.6rem; color: var(--muted); }
+/* Gaya struk: font monospace seperti kertas kasir. */
+.receipt { font-family: 'Courier New', monospace; font-size: .85rem; }
+.receipt h3 { font-family: 'Lilita One', 'Poppins', sans-serif; text-align: center; font-size: 1.6rem; color: var(--red); }
+.receipt .c { text-align: center; color: var(--muted); font-size: .78rem; }
+.receipt hr { border: 0; border-top: 2px dashed #cdb9ae; margin: .8rem 0; }
+.receipt .r { display: flex; justify-content: space-between; gap: .5rem; padding: 1px 0; }
+.receipt .r.t { font-weight: 700; font-size: 1rem; }
+.success-ico { width: 74px; height: 74px; border-radius: 50%; background: var(--green); color: #fff; font-size: 2.4rem; display: grid; place-items: center; margin: 0 auto .6rem; animation: pop .6s; }
+
+/* ---------- Toast ---------- */
+/* TOAST: notifikasi kecil di pojok kanan bawah (dibuat fungsi toast() di app.js). */
+#toast-box { position: fixed; bottom: 24px; right: 24px; z-index: 400; display: flex; flex-direction: column; gap: .6rem; }
+.toast { background: var(--brown); color: #fff; padding: .85rem 1.3rem; border-radius: 14px; box-shadow: var(--shadow); font-size: .9rem; border-left: 5px solid var(--yellow); animation: up .3s; max-width: 320px; }
+.toast.err { border-color: var(--red); }
+.toast.ok { border-color: var(--green); }
+
+.to-top { position: fixed; bottom: 24px; left: 24px; width: 46px; height: 46px; border-radius: 50%; background: var(--grad); color: #fff; font-size: 1.3rem; box-shadow: var(--shadow); display: none; z-index: 90; }
+
+/* ---------- Reveal ---------- */
+/* ANIMASI SCROLL: elemen awalnya transparan dan turun 30px; saat class .in ditambah oleh IntersectionObserver, ia muncul halus. */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+/* RESPONSIVE TABLET: kolom-kolom grid disederhanakan menjadi 2 atau 1 kolom. */
+@media (max-width: 980px) {
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .promo-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
+  .shop-layout, .co-layout { grid-template-columns: 1fr; }
+  .cart-panel { position: static; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+/* RESPONSIVE HP (1): burger menu tampil, nav-links jadi dropdown, hero jadi 1 kolom. */
+@media (max-width: 780px) {
+  .burger { display: block; }
+  .nav-links { position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; background: var(--brown); padding: 1rem; display: none; align-items: stretch; text-align: center; }
+  .nav-links.open { display: flex; }
+  .hero { padding: 3rem 0 6rem; }
+  .hero-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero p.lead { margin-inline: auto; }
+  .hero-cta, .hero-stats { justify-content: center; }
+  .hero-visual { min-height: 300px; order: -1; }
+  .price-bubble { right: 6%; }
+}
+/* RESPONSIVE HP KECIL: semua grid jadi 1 kolom. */
+@media (max-width: 520px) {
+  .features { grid-template-columns: 1fr; }
+  .row2 { grid-template-columns: 1fr; }
+  .opt-group { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  section { padding: 3.2rem 0; }
+}
+/* CSS PRINT: saat struk dicetak, navbar/footer/tombol disembunyikan. */
+@media print {
+  .navbar, footer, .toolbar, .act, .no-print { display: none !important; }
+}
+
+/* ============================================================
+   MOBILE ENHANCEMENTS
+   ============================================================ */
+/* Tombol keranjang melayang: disembunyikan di desktop, ditampilkan hanya di HP lewat media query di bawah. */
+.float-cart { display: none; }
+
+/* MOBILE (2): kartu menu 2 kolom, keranjang melayang tampil, tabel admin/riwayat diubah jadi kartu. */
+@media (max-width: 780px) {
+  .container { width: 94%; }
+  .cart-badge { position: static; display: inline-grid; margin-left: .4rem; vertical-align: middle; }
+  .nav-links a { padding: .8rem 1rem; }
+
+  /* katalog 2 kolom, kartu ringkas */
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+  .card { border-radius: 18px; }
+  .card-img { height: 105px; font-size: 3.2rem; }
+  .badge { top: 8px; left: 8px; font-size: .62rem; padding: .15rem .55rem; }
+  .card-body { padding: .75rem .8rem .9rem; }
+  .card-body h3 { font-size: 1.02rem; }
+  .card-body p { display: none; }
+  .rating { font-size: .72rem; margin-bottom: .1rem; }
+  .price { font-size: 1.05rem; }
+  .add-btn { width: 38px; height: 38px; font-size: 1.2rem; }
+  .card-body h3 { margin-bottom: .5rem; }
+
+  .toolbar { padding: .8rem; gap: .6rem; }
+  .toolbar .select, .toolbar .btn { flex: 1; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; margin-inline: -3%; padding-inline: 3%; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { white-space: nowrap; padding: .5rem 1rem; }
+
+  .page-head { padding: 2.4rem 0 3.6rem; }
+  .panel { padding: 1.2rem; }
+  .modal-box { padding: 1.4rem; }
+  .promo-card p { min-height: 0; }
+  #toast-box { left: 12px; right: 12px; bottom: 78px; }
+  .toast { max-width: none; }
+  .to-top { bottom: 20px; left: 16px; }
+
+  /* tombol keranjang melayang (halaman menu) */
+  .float-cart {
+    display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 120;
+    background: var(--grad); color: #fff; border-radius: 999px; padding: .85rem 1.3rem;
+    justify-content: space-between; align-items: center; font-weight: 600;
+    box-shadow: 0 10px 28px rgba(228, 53, 27, .5);
+  }
+  .float-cart.kosong { display: none; }
+  body.has-float { padding-bottom: 80px; }
+}
+
+/* TABEL JADI KARTU: tiap baris tabel menjadi kartu, label kolom diambil dari atribut data-label lewat ::before. */
+@media (max-width: 700px) {
+  /* tabel riwayat jadi kartu */
+  .table-wrap { background: none; box-shadow: none; border: 0; overflow: visible; }
+  table, tbody, tr, td { display: block; min-width: 0; width: 100%; }
+  thead { display: none; }
+  tr[data-id] { background: #fff; border-radius: 18px; box-shadow: var(--shadow-sm); margin-bottom: 1rem; padding: .6rem .3rem; border: 1px solid #f4e3cd; }
+  tr:hover td { background: none; }
+  td { border: 0; padding: .4rem 1rem; display: flex; justify-content: space-between; gap: 1rem; text-align: right; align-items: center; }
+  td::before { content: attr(data-label); font-weight: 600; color: var(--muted); font-size: .78rem; text-align: left; flex-shrink: 0; }
+  td.aksi { display: block; padding-top: .7rem; border-top: 1px dashed #ecd9bf; margin-top: .4rem; }
+  td.aksi::before { display: none; }
+  td.aksi .act { justify-content: flex-start; }
+  td.kosong { display: block; text-align: center; }
+  td.kosong::before { display: none; }
+  .mini-btn { padding: .5rem .9rem; font-size: .8rem; }
+  .stat strong { font-size: 1.5rem; }
+}
+@media (max-width: 380px) {
+  .menu-grid { gap: .6rem; }
+  .card-img { height: 92px; font-size: 2.8rem; }
+  .logo { font-size: 1.3rem; }
+}
+
+/* ---------- Cek pesanan pelanggan ---------- */
+/* Kartu hasil Cek Pesanan pelanggan. */
+.order-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 1.3rem 1.4rem; margin-bottom: 1rem; border: 1px solid #f4e3cd; }
+.oc-top { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.oc-items { font-size: .88rem; color: var(--muted); margin: .8rem 0; }
+.oc-foot { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+/* TRACKER STATUS: 3 langkah (Diproses, Disajikan, Selesai). .done hijau, .now berdenyut oranye (animasi pulse). */
+.tracker { display: flex; justify-content: space-between; margin: 1.1rem 0 .4rem; position: relative; }
+.tracker::before { content: ''; position: absolute; top: 20px; left: 16%; right: 16%; height: 4px; background: #efdfc8; border-radius: 4px; }
+.step { flex: 1; text-align: center; position: relative; z-index: 1; opacity: .45; }
+.step span { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 3px solid #efdfc8; display: grid; place-items: center; margin: 0 auto .2rem; font-size: 1.15rem; }
+.step small { font-size: .75rem; font-weight: 600; }
+.step.done { opacity: 1; }
+.step.done span { border-color: var(--green); background: #e6f8ee; }
+.step.now span { border-color: var(--orange); background: #fff1dc; animation: pulse 1.6s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 122, 26, .5); } 70% { box-shadow: 0 0 0 12px rgba(255, 122, 26, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0); } }
+
+/* ---------- Pintasan admin ---------- */
+/* Link Admin di navbar dibuat beda (border kuning) supaya mudah ditemukan. */
+.nav-admin { border: 2px solid var(--yellow); color: var(--yellow) !important; }
+.nav-admin:hover, .nav-admin.active { background: var(--yellow) !important; color: var(--brown) !important; border-color: var(--yellow); }
+/* Banner pintasan admin di beranda (flex: ikon, teks, tombol). */
+.admin-strip { display: flex; align-items: center; gap: 1.4rem; background: var(--brown); color: #fff; border-radius: var(--radius); padding: 1.6rem 2rem; box-shadow: var(--shadow); border: 2px solid rgba(255, 194, 51, .35); }
+.admin-strip .as-ico { font-size: 2.6rem; width: 72px; height: 72px; border-radius: 20px; background: rgba(255, 194, 51, .15); display: grid; place-items: center; flex-shrink: 0; }
+.admin-strip h3 { font-size: 1.5rem; color: var(--yellow); }
+.admin-strip p { color: #cdb9ae; font-size: .9rem; }
+.as-txt { flex: 1; }
+@media (max-width: 700px) { .admin-strip { flex-direction: column; text-align: center; padding: 1.5rem 1.2rem; } }
+
+/* ---------- Admin bar ---------- */
+/* Bar sapaan admin + tombol keluar di dashboard. */
+.admin-bar { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; border: 1px solid #f4e3cd; flex-wrap: wrap; }
+.ab-user { display: flex; align-items: center; gap: .9rem; }
+.ab-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 0 0 4px rgba(255, 194, 51, .35); }
+.ab-user strong { display: block; font-family: 'Lilita One', 'Poppins', sans-serif; font-weight: 400; font-size: 1.3rem; line-height: 1.2; }
+.ab-user small { color: var(--muted); font-size: .8rem; }
+.ab-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: .35rem; box-shadow: 0 0 0 3px rgba(31, 157, 87, .2); }
+/* Tombol Keluar: gaya outline merah, hover jadi merah penuh. */
+.btn-logout { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.3rem; border-radius: 999px; font-weight: 600; font-size: .9rem; color: var(--red); border: 2px solid var(--red); background: #fff1ef; transition: all .2s; }
+.btn-logout:hover { background: var(--red); color: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(228, 53, 27, .35); }
+@media (max-width: 520px) { .admin-bar { padding: .9rem; } .btn-logout { width: 100%; justify-content: center; } }
+
+/* ---------- Foto menu ---------- */
+/* FOTO MENU: position absolute + object-fit cover = foto memenuhi kotak tanpa gepeng (dipotong rapi). */
+.card-img img.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.card:hover .card-img img.foto { transform: scale(1.08); }
+.card-img .badge { z-index: 2; }
+.card-img { height: 190px; }
+@media (max-width: 780px) { .card-img { height: 125px; } }
+@media (max-width: 380px) { .card-img { height: 108px; } }
+
+/* ---------- Foto pada kartu paket (beranda) ---------- */
+/* Foto pada kartu paket di beranda. */
+.promo-card .pc-img { height: 190px; border-radius: 16px; overflow: hidden; margin-bottom: 1rem; position: relative; display: grid; place-items: center; background: rgba(255,255,255,.06); }
+.promo-card .pc-img img.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.promo-card:hover .pc-img img.foto { transform: scale(1.08); }
+.promo-card .pc-img .big { font-size: 3.6rem; }
+
+
+/* Foto kecil (thumbnail) di keranjang: memenuhi kotak 44px tanpa gepeng. */
+.cart-row .em img.foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Angka dan huruf pengganti emoji pada kartu keunggulan dan ikon admin. */
+.feat .ico, .as-ico, .ab-avatar { font-family: 'Lilita One', 'Poppins', sans-serif; }
